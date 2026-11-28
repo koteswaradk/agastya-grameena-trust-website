@@ -63,3 +63,103 @@ body[data-page="contact"] .pagehero{background-image:linear-gradient(100deg,rgba
 @media(max-width:600px){.footer-social-only .footer-bottom{flex-direction:column;gap:8px}}
 
 .footer-social-only .footer-tagline{font-weight:700;letter-spacing:.08em;color:#ffd08a}
+
+/* Mobile header alignment improvements */
+@media (max-width:700px){
+  .topbar{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:12px 12px!important;min-height:0!important;}
+  .topbar .contact{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:100%;font-size:13px!important;line-height:1.4;}
+  .topbar .donate-mini,.topbar .lang-toggle{position:static!important;transform:none!important;margin:0!important;}
+  .topbar .lang-toggle{display:inline-flex;align-items:center;justify-content:center;min-width:110px;padding:10px 18px;border:0;border-radius:30px;background:#fff;color:var(--green);font-weight:800;}
+  .topbar .donate-mini{display:inline-flex;align-items:center;justify-content:center;padding:10px 18px;}
+  .topbar:has(.donate-mini){gap:10px}
+  .brandbar{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px 16px!important;gap:10px;}
+  .logo{width:105px!important;height:105px!important;flex:0 0 105px!important;margin:0 auto;}
+  .logo img{width:100px!important;height:100px!important;object-fit:contain;}
+  .brand-title{width:100%;flex:0 1 auto;border:0!important;padding:0!important;text-align:center;}
+  .brand-title h1{font-size:clamp(17px,4.5vw,22px)!important;line-height:1.35;overflow-wrap:anywhere;}
+  .brand-title h2{font-size:clamp(15px,4vw,19px)!important;line-height:1.4;margin:8px 0!important;}
+  .brand-title p{font-size:15px;line-height:1.4;}
+  .reginfo{display:none!important;}
+  .nav{display:flex;justify-content:center;align-items:stretch;gap:0;padding:4px 6px;}
+  .nav a{padding:11px 12px!important;font-size:14px!important;line-height:1.3;white-space:nowrap;}
+}
+@media(max-width:420px){
+  .topbar .contact{font-size:12px!important;}
+  .topbar .contact span{overflow-wrap:anywhere;}
+  .nav a{padding:10px 9px!important;font-size:13px!important;}
+  .brandbar{padding:12px 12px!important;}
+  .brand-title h1{font-size:17px!important;}
+  .brand-title h2{font-size:15px!important;}
+  .brand-title p{font-size:14px;}
+}
+
+/* Definitive compact mobile header/navigation override */
+@media screen and (max-width:700px){
+  body{overflow-x:hidden}
+  .topbar{display:grid!important;grid-template-columns:1fr 1fr;grid-template-areas:"contact contact" "language donate";align-items:center;justify-items:stretch;gap:10px!important;padding:12px 14px!important;min-height:0!important;position:static!important;}
+  .topbar .contact{grid-area:contact;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;width:100%!important;font-size:12px!important;line-height:1.45!important;overflow-wrap:anywhere;}
+  .topbar .lang-toggle{grid-area:language!important;position:static!important;transform:none!important;margin:0!important;min-width:0!important;width:100%!important;padding:10px 8px!important;border-radius:28px!important;justify-self:stretch!important;}
+  .topbar .donate-mini{grid-area:donate!important;position:static!important;transform:none!important;margin:0!important;width:100%!important;justify-content:center!important;padding:10px 8px!important;white-space:nowrap;}
+  .brandbar{display:flex!important;flex-direction:column!important;gap:8px!important;padding:12px 14px!important;min-width:0!important;}
+  .logo{width:82px!important;height:82px!important;flex:0 0 82px!important;margin:0 auto!important;}
+  .logo img{width:82px!important;height:82px!important;max-width:82px!important;object-fit:contain!important;}
+  .brand-title{width:100%!important;min-width:0!important;padding:0!important;margin:0!important;text-align:center!important;border:0!important;}
+  .brand-title h1{font-size:clamp(16px,4.3vw,21px)!important;line-height:1.35!important;margin:0!important;overflow-wrap:break-word!important;}
+  .brand-title h2{font-size:clamp(14px,3.8vw,18px)!important;line-height:1.35!important;margin:5px 0!important;overflow-wrap:break-word!important;}
+  .brand-title p{font-size:14px!important;line-height:1.35!important;margin:0!important;}
+  .reginfo{display:none!important}
+  .nav{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;justify-content:stretch!important;align-items:stretch!important;gap:0!important;padding:4px!important;}
+  .nav a{display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;padding:11px 4px!important;font-size:13px!important;line-height:1.25!important;white-space:normal!important;min-width:0!important;overflow-wrap:anywhere!important;}
+}
+@media screen and (max-width:380px){
+  .topbar .contact{font-size:11px!important}
+  .nav{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .nav a{font-size:13px!important;padding:10px 5px!important}
+}
+
+/* Show Trust registration/address beside the logo on tablets and mobile */
+@media screen and (max-width:1000px){
+  .brandbar{display:grid!important;grid-template-columns:minmax(100px,140px) minmax(0,1fr)!important;grid-template-areas:'logo reg' 'title title'!important;align-items:center!important;gap:8px 18px!important;}
+  .logo{width:100%!important;height:auto!important;max-width:130px!important;flex:auto!important;margin:0!important;}
+  .logo img{width:100%!important;height:auto!important;max-height:110px!important;object-fit:contain!important;}
+  .brand-title{border:0!important;padding:0!important;min-width:0!important;}
+  .reginfo{display:block!important;min-width:0!important;font-size:12px!important;line-height:1.5!important;overflow-wrap:anywhere!important;}
+}
+@media screen and (max-width:700px){
+  .brandbar{grid-template-columns:88px minmax(0,1fr)!important;grid-template-areas:'logo reg' 'title title'!important;align-items:center!important;text-align:left!important;padding:12px 12px!important;gap:10px!important;}
+  .brandbar .logo{grid-area:logo!important;width:88px!important;height:88px!important;max-width:88px!important;flex:none!important;margin:0!important;}
+  .brandbar .logo img{width:88px!important;height:88px!important;max-height:88px!important;}
+  .brandbar .reginfo{grid-area:reg!important;display:block!important;font-size:11px!important;line-height:1.45!important;text-align:center!important;}
+  .brandbar .brand-title{grid-area:title!important;text-align:center!important;width:100%!important;}
+  .brandbar .brand-title h1{font-size:clamp(16px,4.5vw,21px)!important;}
+  .brandbar .brand-title h2{font-size:clamp(14px,4vw,18px)!important;}
+}
+@media screen and (max-width:380px){
+  .brandbar{grid-template-columns:76px minmax(0,1fr)!important;gap:8px!important;}
+  .brandbar .logo,.brandbar .logo img{width:76px!important;height:76px!important;max-height:76px!important;}
+  .brandbar .reginfo{font-size:10px!important;text-align:center!important;}
+}
+
+/* Center both logo and registration block within their mobile/tablet columns */
+@media screen and (max-width:1000px){
+  .brandbar .logo{justify-self:center!important;align-self:center!important;}
+  .brandbar .reginfo{justify-self:center!important;text-align:center!important;}
+}
+@media screen and (max-width:700px){
+  .brandbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;}
+  .brandbar .logo{justify-self:center!important;margin:0 auto!important;}
+  .brandbar .reginfo{justify-self:center!important;width:100%!important;text-align:center!important;}
+}
+
+/* Fix excessive desktop/tablet logo-to-registration spacing */
+@media screen and (min-width:701px) and (max-width:1200px){
+ .brandbar{display:grid!important;grid-template-columns:130px minmax(0,1fr) minmax(260px,360px)!important;grid-template-areas:"logo title reg"!important;gap:16px!important;align-items:center!important;padding:12px 20px!important;justify-content:initial!important;}
+ .brandbar .logo{grid-area:logo!important;width:130px!important;height:110px!important;max-width:130px!important;flex:none!important;margin:0!important;}
+ .brandbar .logo img{width:130px!important;height:110px!important;object-fit:contain!important;}
+ .brandbar .brand-title{grid-area:title!important;text-align:center!important;border:0!important;padding:0!important;min-width:0!important;}
+ .brandbar .reginfo{grid-area:reg!important;display:block!important;min-width:0!important;width:100%!important;text-align:center!important;font-size:12px!important;overflow-wrap:anywhere!important;}
+}
+@media screen and (min-width:1201px){
+ .brandbar{display:grid!important;grid-template-columns:150px minmax(0,1fr) 370px!important;gap:20px!important;justify-content:initial!important;align-items:center!important;}
+ .brandbar .reginfo{text-align:center!important;min-width:0!important;}
+}
