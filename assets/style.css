@@ -72,3 +72,18 @@ body[data-page="contact"] .pagehero{background-image:linear-gradient(100deg,rgba
 
 /* Gallery full-image lightbox */
 .gallery-lightbox{position:fixed;inset:0;z-index:9999;background:rgba(10,16,12,.94);display:none;align-items:center;justify-content:center;padding:4vh 4vw}.gallery-lightbox.open{display:flex}.lightbox-content{display:flex;flex-direction:column;align-items:center;justify-content:center;max-width:92vw;max-height:92vh;gap:12px}.lightbox-content img{max-width:90vw;max-height:82vh;width:auto;height:auto;object-fit:contain;box-shadow:0 12px 40px #0008}.lightbox-caption{color:#fff;text-align:center;font-size:16px;margin:0}.gallery-lightbox button{position:absolute;border:0;background:rgba(255,255,255,.15);color:#fff;border-radius:50%;width:48px;height:48px;font-size:32px;display:grid;place-items:center;cursor:pointer;transition:background .2s}.gallery-lightbox button:hover{background:rgba(255,255,255,.3)}.lightbox-close{top:20px;right:20px}.lightbox-prev{left:20px;top:50%;transform:translateY(-50%)}.lightbox-next{right:20px;top:50%;transform:translateY(-50%)}body.lightbox-open{overflow:hidden}@media(max-width:600px){.gallery-lightbox{padding:10px}.lightbox-content img{max-width:94vw;max-height:76vh}.gallery-lightbox button{width:42px;height:42px;font-size:28px}.lightbox-prev{left:8px}.lightbox-next{right:8px}.lightbox-close{top:10px;right:10px}}
+
+/* Mobile header: keep registration and address details visible and readable */
+@media(max-width:1000px){.reginfo{display:grid!important;min-width:0;width:100%;max-width:100%;padding:12px 10px 4px;font-size:14px;line-height:1.5;gap:8px}}
+@media(max-width:700px){.brandbar{flex-direction:column;align-items:center;gap:12px;padding:12px 14px}.reginfo{width:100%;max-width:480px;margin:0 auto}.reg-row{grid-template-columns:24px minmax(105px,auto) minmax(0,1fr);column-gap:8px;align-items:start}.reg-value{white-space:normal;overflow-wrap:anywhere;word-break:break-word}.reg-label{white-space:normal}.address-row{grid-template-columns:24px minmax(0,1fr)}.reg-address{overflow-wrap:anywhere}.brand-title h1,.brand-title h2{overflow-wrap:anywhere}}
+@media(max-width:420px){.reginfo{font-size:13px;padding-left:2px;padding-right:2px}.reg-row{grid-template-columns:22px minmax(95px,auto) minmax(0,1fr);column-gap:5px}.reg-value{word-break:break-word}.brandbar{padding-left:10px;padding-right:10px}}
+/* Mobile header spacing: bring trust name closer to logo */
+@media(max-width:700px){
+ .brandbar{gap:4px!important;padding-top:8px!important;padding-bottom:10px!important}
+ .brandbar .logo{height:76px!important;width:120px!important;flex-basis:76px!important;margin:0 auto 2px!important}
+ .brandbar .logo img{width:110px!important;height:76px!important;margin:0 auto!important}
+ .brandbar .brand-title{margin:0!important;padding:0!important;line-height:1.2}
+ .brandbar .brand-title h1{margin:0 0 5px!important;line-height:1.25}
+ .brandbar .brand-title h2{margin:4px 0!important;line-height:1.25}
+ .brandbar .brand-title p{margin:3px 0 0!important;line-height:1.25}
+}
